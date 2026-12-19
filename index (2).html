@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Mi Tienda</title><meta name="claude:search" content="Web lista para tiendas: portada de bienvenida con quiénes somos y tres planes, y una tienda con productos con foto, reseñas positivas y botón directo a WhatsApp. El dueño edita nombre, productos y fotos y guarda los cambios en la propia página."><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet"><style id="css">
+:root{--bg:#f6f8fb;--card:#fff;--ink:#12203a;--mute:#5b6780;--line:#dde3ee;--acc:#0b7a5c;--accink:#fff;--sun:#ffc857;--hero:#12203a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1626;--card:#16203a;--ink:#eef2fa;--mute:#9aa7c2;--line:#27334f;--acc:#2bc79a;--accink:#06251c;--hero:#0a1120;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1626;--card:#16203a;--ink:#eef2fa;--mute:#9aa7c2;--line:#27334f;--acc:#2bc79a;--accink:#06251c;--hero:#0a1120;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,sans-serif;line-height:1.5}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+.hero{background:var(--hero);color:#f6f8fb;padding:64px 0 56px}
+.hero h1{font-size:clamp(2.4rem,9vw,4.4rem);font-weight:800;max-width:11ch}
+.hero p{max-width:52ch;font-size:1.1rem;color:#c9d3e8;margin:20px 0 28px}
+.btn{display:inline-block;border:0;border-radius:10px;padding:13px 22px;font:600 1rem Figtree,sans-serif;background:var(--acc);color:var(--accink);text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid currentColor}
+.hero .btn.alt{color:#f6f8fb}
+.btn:focus-visible,input:focus-visible,.wa:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+section{padding:48px 0}section h2{font-size:clamp(1.6rem,5vw,2.2rem);margin-bottom:8px}
+.sub{color:var(--mute);margin:0 0 28px;max-width:56ch}
+.plans{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.plan.top{border:2px solid var(--acc)}
+.price{font:800 2.2rem "Bricolage Grotesque",sans-serif}.price small{font:400 .9rem Figtree;color:var(--mute)}
+.plan ul{padding-left:18px;margin:0 0 10px;color:var(--mute);flex:1}
+.tag{align-self:flex-start;background:var(--sun);color:#12203a;font-weight:600;font-size:.8rem;padding:3px 10px;border-radius:99px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;padding-bottom:12px}
+.bar h1{font-size:1.3rem}.row{display:flex;gap:8px;flex-wrap:wrap}.bar .btn{padding:9px 14px;font-size:.9rem}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.pic{height:170px;display:grid;place-items:center;font-size:3rem;background:var(--line)}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.in{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}.in b{font-size:1.05rem}.p{font-weight:600;color:var(--acc)}
+input[type=text],input:not([type]),input[inputmode]{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.rev{background:var(--card);border-left:4px solid var(--sun);padding:16px 18px;border-radius:10px}
+.rev p{margin:0 0 6px}.rev span{color:var(--mute);font-size:.9rem}
+.edit{background:var(--card);border:1px dashed var(--acc);border-radius:12px;padding:16px;margin:24px 0;display:grid;gap:12px}
+.edit label{font-weight:600;font-size:.9rem;display:grid;gap:4px}.edit .chk{display:flex;gap:8px;align-items:center}
+.del{background:none;border:0;color:#c0392b;cursor:pointer;font:600 .85rem Figtree;text-align:left;padding:0}
+.wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#25d366;color:#06301a;font-weight:600;border-radius:99px;padding:14px 20px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:6}
+.note{color:var(--mute);font-size:.85rem;margin:0}
+textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.fs{border:1px solid var(--line);border-radius:10px;padding:12px;margin:0;display:grid;gap:10px}.fs legend{font-weight:600;padding:0 6px}
+.shero{background:var(--hero);color:#f6f8fb;border-radius:16px;padding:32px 24px;margin:24px 0}.shero h2{font-size:clamp(1.8rem,6vw,2.8rem)}.shero p{margin:10px 0 18px;color:#c9d3e8;max-width:52ch}
+.trust{display:flex;flex-wrap:wrap;gap:8px}.trust span{border:1px solid #3a4a6b;border-radius:99px;padding:6px 14px;font-size:.9rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:10px 18px;font:600 .95rem Figtree,sans-serif;cursor:pointer}.chip.on{background:var(--acc);color:var(--accink);border-color:var(--acc)}.chip:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.who{display:flex;gap:10px;align-items:center;margin-bottom:8px}.av{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--acc);color:var(--accink);display:grid;place-items:center;font-weight:600;flex:none}.st{color:#c98f00;letter-spacing:2px}
+#about{white-space:pre-line;max-width:64ch;margin:0}
+.soc{display:flex;gap:14px;justify-content:center;margin-bottom:14px}.soc a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:var(--ink)}.soc a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}.soc svg{width:22px;height:22px;fill:currentColor}
+footer{padding:30px 0 90px;color:var(--mute);font-size:.9rem;text-align:center}footer p{margin:0}[hidden]{display:none!important}
+</style></head><body><div id="root"></div><script type="application/json" id="state">{"name":"Mi Tienda","wa":"34600000000","landing":true,"tagline":"Calidad y buen precio, directo a tu WhatsApp","about":"Somos una tienda que cuida cada pedido. Elige tus productos, escríbenos por WhatsApp y te atendemos de forma personal, con precios claros y entrega coordinada contigo.","pay":["Efectivo","Transferencia"],"payNote":"","reviews":[{"n":"María López","t":"Todo llegó rápido y tal cual la foto. Volveré a comprar.","s":5,"img":""},{"n":"Carlos Pérez","t":"Me atendieron por WhatsApp en minutos. Trato excelente.","s":5,"img":""},{"n":"Lucía Ramos","t":"Buenos precios y muy buena calidad. Totalmente recomendado.","s":5,"img":""},{"n":"Andrés Molina","t":"Fácil pedir y pagar. Me respondieron al instante.","s":5,"img":""},{"n":"Sofía Díaz","t":"Los productos son tal cual se ven en la web. Muy contenta.","s":5,"img":""},{"n":"Javier Torres","t":"Buen servicio y entrega puntual. Lo recomiendo.","s":4,"img":""}],"social":{"instagram":"https://www.instagram.com/","facebook":"https://www.facebook.com/","tiktok":"https://www.tiktok.com/"},"items":[{"n":"Play Station 5","p":"399.99","e":"🛍️","img":"/_blob/05bce2e87bc2b1b28b4f0078d82a165d"},{"n":"Combo Pc Gamer (teclado+mouse)","p":"199.99","e":"🎁","img":"/_blob/5ad3978202ad0221428a44d8c23ca196"},{"n":"Producto tres","p":"8.00","e":"⭐","img":""}]}</script><script id="app">
+var S=JSON.parse(document.getElementById("state").textContent),editing=false,canEdit=false,assets=null,artifact=null,dirty=false,view=S.landing?"landing":"store";
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function wa(m,n){return"https://wa.me/"+String(n||S.wa).replace(/\D/g,"")+"?text="+encodeURIComponent(m)}
+function imgOk(u){return typeof u==="string"&&(u.indexOf("data:image/")===0||u.indexOf("/_blob/")===0)}
+
+function shell(){
+$("root").innerHTML=
+'<div id="landing" hidden><header class="hero"><div class="wrap"><h1>Bienvenido a tu tienda online</h1>'+
+'<p>Somos un equipo que crea webs sencillas para tiendas: tus productos con foto, las opiniones de tus clientes y un botón para que te escriban directo por WhatsApp. Tú cambias el nombre y los productos cuando quieras, sin saber programar.</p>'+
+'<button class="btn" id="enter">Ver tienda de ejemplo</button> <a class="btn alt" href="#planes">Ver planes</a></div></header>'+
+'<section id="planes"><div class="wrap"><h2>Elige tu plan</h2><p class="sub">Tres opciones para tener tu web lista. Pulsa en uno y te atendemos por WhatsApp.</p><div class="plans">'+
+'<div class="plan"><h3>Básico</h3><div class="price">$12<small> /mes</small></div><ul><li>Hasta 10 productos con foto</li><li>Botón de WhatsApp</li><li>Reseñas de clientes</li></ul><a class="btn alt planlink" data-plan="Básico" href="#">Quiero este plan</a></div>'+
+'<div class="plan top"><span class="tag">El más elegido</span><h3>Estándar</h3><div class="price">$39.90<small> /mes</small></div><ul><li>Hasta 50 productos con foto</li><li>Tu tienda guardada y editable</li><li>Formas de pago y reseñas a tu gusto</li><li>Botón de WhatsApp</li><li>Reseñas de clientes</li></ul><a class="btn planlink" data-plan="Estándar" href="#">Quiero este plan</a></div>'+
+'<div class="plan"><h3>Premium</h3><div class="price">$69.90<small> /mes</small></div><ul><li>Productos sin límite</li><li>Dominio propio</li><li>Diseño a tu marca</li><li>Soporte prioritario</li></ul><a class="btn alt planlink" data-plan="Premium" href="#">Quiero este plan</a></div>'+
+'</div></div></section><footer><div class="wrap"><div class="soc" data-soc></div></div></footer></div>'+
+'<div id="store" hidden><div class="bar"><div class="wrap"><h1 id="sname"></h1><div class="row"><button class="btn" id="save" hidden>Descargar mi web</button><button class="btn alt" id="toggle" hidden>Editar</button><button class="btn alt" id="back">Inicio</button></div></div></div>'+
+'<div class="wrap"><div id="editor" class="edit" hidden>'+
+'<label>Nombre de la tienda<input id="e-name" maxlength="40"></label>'+
+'<label>Número de WhatsApp (con código de país, sin + ni espacios)<input id="e-wa" inputmode="numeric" placeholder="34600123456"></label>'+
+'<label class="chk"><input type="checkbox" id="e-land"> Mostrar la portada con los planes</label>'+
+'<label>Frase de bienvenida<input id="e-tag" maxlength="90"></label>'+
+'<label>Sobre nosotros<textarea id="e-about" rows="4" maxlength="500"></textarea></label>'+
+'<fieldset class="fs"><legend>Formas de pago que aceptas</legend><div id="e-pays"></div><label>Datos de pago (opcional, los ve el cliente)<input id="e-paynote" maxlength="120"></label></fieldset>'+
+'<fieldset class="fs"><legend>Reseñas de clientes</legend><p class="note">Las reseñas actuales son de ejemplo. Cámbialas por opiniones reales de tus clientes, con su permiso.</p><div id="e-revs"></div><button class="btn alt" id="add-rev" type="button">Añadir reseña</button></fieldset>'+
+'<label>WhatsApp de ventas (para los botones de planes)<input id="e-swa" inputmode="numeric" placeholder="34600123456"></label>'+
+'<label>Enlace de pago con tarjeta (empieza con https://)<input id="e-plink" inputmode="url" placeholder="https://..."></label>'+
+'<label>Instagram (enlace)<input id="e-instagram" inputmode="url"></label><label>Facebook (enlace)<input id="e-facebook" inputmode="url"></label><label>TikTok (enlace)<input id="e-tiktok" inputmode="url"></label>'+
+'<button class="btn" id="add" style="justify-self:start">Añadir producto</button><p class="note" id="msg"></p></div>'+
+'<div class="shero"><h2 id="s-h"></h2><p id="s-tag"></p><div class="trust"><span>Atención directa por WhatsApp</span><span>Tú eliges cómo pagar</span><span>Pedido en un minuto</span></div></div>'+
+'<section style="padding-bottom:0"><h2>Nuestros productos</h2><p class="sub">Elige tu producto y pídelo por WhatsApp con el mensaje ya listo.</p><input id="q" inputmode="search" placeholder="Buscar producto" aria-label="Buscar producto" style="margin-bottom:16px"><div class="grid" id="prods"></div></section>'+
+'<section><h2>¿Cómo quieres pagar?</h2><p class="sub">Elige tu forma de pago y se añade a tu pedido.</p><div class="chips" id="pay"></div><p class="note" id="paynote" style="margin-top:12px"></p><div id="cardbox" style="margin-top:16px"></div></section>'+
+'<section><h2>Lo que dicen nuestros clientes</h2><p class="sub">Opiniones de personas que ya compraron.</p><div class="grid" id="revs" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"></div></section>'+
+'<section><h2>Sobre nosotros</h2><p class="sub" id="about"></p></section>'+
+'<footer><div class="soc" data-soc></div><p id="foot"></p></footer></div><a class="wa" id="wa" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></div>';
+}
+
+var ICONS={instagram:"M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.351-.2 6.78-2.618 6.98-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z",facebook:"M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z",tiktok:"M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"};
+function socials(){var h="";[["instagram","Instagram"],["facebook","Facebook"],["tiktok","TikTok"]].forEach(function(p){var u=(S.social||{})[p[0]];if(typeof u==="string"&&u.indexOf("https://")===0)h+='<a href="'+esc(u)+'" target="_blank" rel="noopener" aria-label="'+p[1]+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+ICONS[p[0]]+'"/></svg></a>'});Array.prototype.forEach.call(document.querySelectorAll("[data-soc]"),function(n){n.innerHTML=h})}
+var payPick="",PAYS=["Efectivo","Transferencia","Tarjeta","PayPal","Mercado Pago","Contra entrega"];
+function initials(n){return String(n).trim().split(/\s+/).slice(0,2).map(function(w){return w.charAt(0).toUpperCase()}).join("")}
+function stars(n){n=Math.max(1,Math.min(5,parseInt(n)||5));return "★★★★★".slice(0,n)+"☆☆☆☆☆".slice(0,5-n)}
+function renderExtra(){
+  $("s-h").textContent="Bienvenido a "+S.name;$("s-tag").textContent=S.tagline||"";$("about").textContent=S.about||"";
+  var h="";(S.pay||[]).forEach(function(m){h+='<button class="chip'+(m===payPick?' on':'')+'" data-pay="'+esc(m)+'" aria-pressed="'+(m===payPick)+'">'+esc(m)+'</button>'});
+  $("pay").innerHTML=h||'<p class="note">Consulta las formas de pago por WhatsApp.</p>';
+  $("paynote").textContent=(payPick&&S.payNote)?S.payNote:"";
+  var r="";(S.reviews||[]).forEach(function(v){var n=parseInt(v.s)||5;r+='<div class="rev"><div class="who">'+(imgOk(v.img)?'<img class="av" src="'+esc(v.img)+'" alt="">':'<span class="av" aria-hidden="true">'+esc(initials(v.n))+'</span>')+'<div><b>'+esc(v.n)+'</b><div class="st" aria-label="'+n+' de 5 estrellas">'+stars(n)+'</div></div></div><p>'+esc(v.t)+'</p></div>'});
+  $("revs").innerHTML=r;var pl=S.payLink;$("cardbox").innerHTML=(typeof pl==="string"&&pl.indexOf("https://")===0)?'<a class="btn" target="_blank" rel="noopener" href="'+esc(pl)+'">Pagar con tarjeta</a><p class="note" style="margin-top:8px">Pagas en una página de pago segura.</p>':"";
+}
+function renderEditor(){
+  $("e-tag").value=S.tagline||"";$("e-about").value=S.about||"";$("e-paynote").value=S.payNote||"";$("e-plink").value=S.payLink||"";$("e-swa").value=S.salesWa||"";
+  var p="";PAYS.forEach(function(m){p+='<label class="chk"><input type="checkbox" data-pm="'+esc(m)+'"'+((S.pay||[]).indexOf(m)>=0?" checked":"")+'> '+esc(m)+'</label>'});$("e-pays").innerHTML=p;
+  renderRevEd();
+}
+function renderRevEd(){var h="";(S.reviews||[]).forEach(function(v,i){h+='<div class="fs"><input data-r="'+i+'" data-k="n" value="'+esc(v.n)+'" aria-label="Nombre del cliente"><input data-r="'+i+'" data-k="t" value="'+esc(v.t)+'" aria-label="Opinión"><label>Estrellas (1 a 5)<input data-r="'+i+'" data-k="s" value="'+(parseInt(v.s)||5)+'" inputmode="numeric" maxlength="1"></label>'+(assets?'<input type="file" accept="image/*" data-rup="'+i+'" aria-label="Foto del cliente">':'')+'<button class="del" type="button" data-rdel="'+i+'">Quitar reseña</button></div>'});$("e-revs").innerHTML=h}
+function render(){socials();renderExtra();
+  $("landing").hidden=view!=="landing";$("store").hidden=view!=="store";
+  $("sname").textContent=S.name;$("foot").textContent="© "+new Date().getFullYear()+" "+S.name;
+  $("wa").href=wa("Hola, vi la web de "+S.name+" y quiero más información.");
+  $("back").hidden=!S.landing;
+  $("toggle").hidden=!canEdit;$("toggle").textContent=editing?"Listo":"Editar";
+  $("save").hidden=!(canEdit&&dirty);$("editor").hidden=!editing;
+  var h="";
+  var q=($("q")&&$("q").value||"").toLowerCase();S.items.forEach(function(it,i){if(!editing&&q&&it.n.toLowerCase().indexOf(q)<0)return;
+    var pic='<div class="pic">'+(imgOk(it.img)?'<img src="'+esc(it.img)+'" alt="'+esc(it.n)+'">':esc(it.e))+'</div>';
+    if(editing){
+      h+='<div class="prod">'+pic+'<div class="in"><input data-i="'+i+'" data-k="n" value="'+esc(it.n)+'" aria-label="Nombre">'+
+      '<input data-i="'+i+'" data-k="p" value="'+esc(it.p)+'" inputmode="decimal" aria-label="Precio">'+
+      (assets?'<input type="file" accept="image/*" data-up="'+i+'" aria-label="Foto del producto">':'<p class="note">No puedes subir fotos desde esta cuenta.</p>')+
+      '<button class="del" data-del="'+i+'">Quitar producto</button></div></div>';
+    }else{
+      h+='<div class="prod">'+pic+'<div class="in"><b>'+esc(it.n)+'</b><span class="p">$'+esc(it.p)+'</span><a class="btn" target="_blank" rel="noopener" href="'+wa("Hola, quiero pedir: "+it.n+" ($"+it.p+") en "+S.name+(payPick?". Forma de pago: "+payPick:""))+'">Pedir por WhatsApp</a></div></div>';
+    }
+  });
+  if(!S.items.length)h='<p class="sub">Aún no hay productos. Pulsa Editar y añade el primero.</p>';
+  $("prods").innerHTML=h;
+}
+function touch(){dirty=true;$("save").hidden=false;try{localStorage.setItem("tienda_borrador",JSON.stringify(S))}catch(e){}}
+
+function resize(file){return createImageBitmap(file).then(function(b){
+  var k=Math.min(1,900/Math.max(b.width,b.height)),c=document.createElement("canvas");
+  c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext("2d").drawImage(b,0,0,c.width,c.height);
+  return new Promise(function(ok){c.toBlob(ok,"image/jpeg",.82)})})}
+
+function build(){
+  var head='<!DOCTYPE html>\n<html lang="es"><head><meta charset="utf-8"><title>'+esc(S.name)+'</title>'+
+  '<meta name="claude:search" content="Web lista para tiendas: portada de bienvenida con quiénes somos y tres planes, y una tienda con productos con foto, reseñas positivas y botón directo a WhatsApp. El dueño edita nombre, productos y fotos y guarda los cambios en la propia página.">'+
+  '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'+
+  '<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">';
+  return head+'<style id="css">'+$("css").textContent+'</style></head><body><div id="root"></div>'+
+  '<script type="application/json" id="state">'+JSON.stringify(S).replace(/</g,"\\u003c")+'<'+'/script>'+
+  '<script id="app">'+$("app").textContent+'<'+'/script></body></html>';
+}
+
+shell();render();
+$("enter").onclick=function(){view="store";render();window.scrollTo(0,0)};
+$("back").onclick=function(){editing=false;view="landing";render();window.scrollTo(0,0)};
+$("toggle").onclick=function(){editing=!editing;if(editing){$("e-name").value=S.name;$("e-wa").value=S.wa;$("e-land").checked=S.landing;["instagram","facebook","tiktok"].forEach(function(k){$("e-"+k).value=(S.social||{})[k]||""});renderEditor()}render()};
+$("add").onclick=function(){S.items.push({n:"Nuevo producto",p:"0.00",e:"🆕",img:""});touch();render()};
+$("e-name").oninput=function(e){S.name=e.target.value||"Mi Tienda";touch();$("sname").textContent=S.name};
+$("e-wa").oninput=function(e){S.wa=e.target.value;touch()};
+$("e-land").onchange=function(e){S.landing=e.target.checked;touch()};
+["instagram","facebook","tiktok"].forEach(function(k){$("e-"+k).oninput=function(e){S.social=S.social||{};S.social[k]=e.target.value.trim();touch();socials()}});
+$("prods").oninput=function(e){var t=e.target,i=t.getAttribute("data-i");if(i!==null){S.items[i][t.getAttribute("data-k")]=t.value;touch()}};
+$("prods").onclick=function(e){var d=e.target.getAttribute("data-del");if(d!==null){S.items.splice(d,1);touch();render()}};
+$("prods").onchange=function(e){var u=e.target.getAttribute("data-up");if(u===null||!e.target.files[0]||!assets)return;
+  $("msg").textContent="Subiendo foto…";
+  resize(e.target.files[0]).then(function(b){return assets.upload(b)}).then(function(r){S.items[u].img=r.url;touch();$("msg").textContent="";render()})
+  .catch(function(){$("msg").textContent="No se pudo subir la foto. Prueba con otra imagen."})};
+$("save").onclick=function(){var b=new Blob([build()],{type:"text/html"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="index.html";document.body.appendChild(a);a.click();a.remove();$("msg").textContent="Listo: se descargó index.html. Súbelo a tu hosting para publicar los cambios."};
+$("e-tag").oninput=function(e){S.tagline=e.target.value;touch();renderExtra()};
+$("e-about").oninput=function(e){S.about=e.target.value;touch();renderExtra()};
+$("e-paynote").oninput=function(e){S.payNote=e.target.value;touch();renderExtra()};
+$("e-swa").oninput=function(e){S.salesWa=e.target.value;touch()};
+$("e-plink").oninput=function(e){S.payLink=e.target.value.trim();touch();renderExtra()};
+$("e-pays").onchange=function(e){var m=e.target.getAttribute("data-pm");if(m===null)return;var a=(S.pay||[]).filter(function(x){return x!==m});if(e.target.checked)a.push(m);S.pay=PAYS.filter(function(x){return a.indexOf(x)>=0});if(payPick&&S.pay.indexOf(payPick)<0)payPick="";touch();render()};
+$("add-rev").onclick=function(){S.reviews=S.reviews||[];S.reviews.push({n:"Nombre del cliente",t:"Escribe aquí su opinión",s:5,img:""});touch();renderRevEd();renderExtra()};
+$("e-revs").oninput=function(e){var t=e.target,i=t.getAttribute("data-r");if(i!==null){S.reviews[i][t.getAttribute("data-k")]=t.value;touch();renderExtra()}};
+$("e-revs").onclick=function(e){var d=e.target.getAttribute("data-rdel");if(d!==null){S.reviews.splice(d,1);touch();renderRevEd();renderExtra()}};
+$("e-revs").onchange=function(e){var u=e.target.getAttribute("data-rup");if(u===null||!e.target.files[0]||!assets)return;$("msg").textContent="Subiendo foto…";resize(e.target.files[0]).then(function(b){return assets.upload(b)}).then(function(r){S.reviews[u].img=r.url;touch();$("msg").textContent="";renderRevEd();renderExtra()}).catch(function(){$("msg").textContent="No se pudo subir la foto."})};
+$("pay").onclick=function(e){var m=e.target.getAttribute("data-pay");if(m){payPick=(payPick===m?"":m);render()}};
+$("q").oninput=function(){render()};
+Array.prototype.forEach.call(document.querySelectorAll(".planlink"),function(a){
+  a.onclick=function(ev){ev.preventDefault();window.open(wa("Hola, quiero contratar el plan "+a.getAttribute("data-plan")+" de la web para tiendas.",S.salesWa),"_blank")}});
+
+(function(){
+  canEdit=location.hash==="#editar";
+  assets={upload:function(b){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok({url:r.result})};r.onerror=no;r.readAsDataURL(b)})}};
+  if(canEdit){
+    try{var d=JSON.parse(localStorage.getItem("tienda_borrador"));if(d&&d.items)S=d}catch(e){}
+    dirty=true;view=S.landing?"landing":"store";
+  }
+  render();
+  if(canEdit)$("msg").textContent="Modo edición: tus cambios se guardan en este navegador. Pulsa «Descargar mi web» y sube el archivo a tu hosting para publicarlos.";
+  window.addEventListener("hashchange",function(){location.reload()});
+})();
+</script></body></html>
